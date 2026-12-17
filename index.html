@@ -36,6 +36,7 @@ body.intro-active {
 }
 
 /* MATRIX INTRO */
+
 #matrixIntro {
     position: fixed;
     inset: 0;
@@ -109,6 +110,7 @@ body.intro-active {
 }
 
 /* HIDE SITE DURING INTRO */
+
 body.intro-active header,
 body.intro-active nav,
 body.intro-active main,
@@ -121,6 +123,7 @@ header, nav, main, footer {
 }
 
 /* HEADER */
+
 header {
     height: 75px;
     padding: 0 35px;
@@ -142,6 +145,8 @@ header {
 .logo span {
     color: var(--red);
 }
+
+/* NAVIGATION */
 
 nav {
     display: flex;
@@ -171,6 +176,7 @@ nav {
 }
 
 /* MAIN */
+
 main {
     padding: 30px;
     max-width: 1500px;
@@ -212,6 +218,7 @@ main {
 }
 
 /* GAME GRID */
+
 .games {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -272,6 +279,7 @@ main {
 }
 
 /* GAME PLAYER */
+
 #gamePlayer {
     display: none;
     animation: sectionIn .35s ease;
@@ -331,207 +339,62 @@ main {
     font-size: 15px;
 }
 
-/* BROWSER */
-.browser-shell {
-    background: #101014;
-    border: 1px solid #292931;
-    border-radius: 14px;
-    overflow: hidden;
+/* WEBSITE IS THE BROWSER */
+
+#browserSection {
+    width: 100%;
 }
 
-.browser-tabs {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 10px;
-    background: #0c0c10;
-    border-bottom: 1px solid #292931;
-    overflow-x: auto;
+.website-view {
+    width: 100%;
 }
 
-.browser-tab {
-    min-width: 120px;
-    max-width: 190px;
+.website-controls {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.website-fullscreen-btn {
+    border: 1px solid #34343c;
     background: #17171d;
-    color: #aaa;
-    padding: 10px 12px;
+    color: #fff;
+    padding: 10px 15px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 12px;
-    border: 1px solid transparent;
-    white-space: nowrap;
-}
-
-.browser-tab.active {
-    background: #281015;
-    color: white;
-    border-color: #66202c;
-}
-
-.browser-tab-name {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.close-tab {
-    color: #999;
-    font-size: 16px;
-}
-
-.close-tab:hover {
-    color: white;
-}
-
-.new-tab {
-    min-width: 35px;
-    height: 35px;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    background: #24242b;
-    cursor: pointer;
-    font-size: 20px;
-}
-
-.new-tab:hover {
-    background: var(--red);
-}
-
-.browser-toolbar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px;
-    background: #141419;
-    border-bottom: 1px solid #292931;
-}
-
-.browser-icon {
-    height: 37px;
-    min-width: 37px;
-    border: none;
-    border-radius: 8px;
-    background: #222229;
-    color: white;
-    cursor: pointer;
-    font-size: 16px;
+    font-size: 14px;
     transition: .2s ease;
 }
 
-.browser-icon:hover {
-    background: #4a1720;
-}
-
-.address-wrap {
-    flex: 1;
-    display: flex;
-    min-width: 0;
-}
-
-#browserAddress {
-    width: 100%;
-    min-width: 0;
-    height: 38px;
-    padding: 0 13px;
-    border: 1px solid #33333b;
-    border-radius: 8px;
-    outline: none;
-    background: #08080b;
-    color: white;
-    font-size: 13px;
-}
-
-#browserAddress:focus {
+.website-fullscreen-btn:hover {
+    background: #351018;
     border-color: var(--red);
 }
 
-.browser-options {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    padding: 10px 13px;
-    color: #aaa;
-    font-size: 12px;
-    background: #101014;
-    border-bottom: 1px solid #292931;
-}
-
-.browser-options select {
-    background: #202027;
-    color: white;
-    border: 1px solid #393942;
-    border-radius: 6px;
-    padding: 6px 9px;
-    outline: none;
-}
-
-.browser-view {
-    position: relative;
-    height: 75vh;
-    min-height: 400px;
-    background: #08080b;
-    overflow: hidden;
-}
-
-.browser-frame {
-    position: absolute;
-    inset: 0;
+.website-frame {
+    display: block;
     width: 100%;
-    height: 100%;
-    border: none;
-    background: white;
-    opacity: 0;
-    transform: translateY(8px) scale(.995);
-    transition: opacity .35s ease, transform .35s ease;
-    pointer-events: none;
+    height: calc(100vh - 230px);
+    min-height: 500px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
 }
 
-.browser-frame.visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-}
-
-.browser-loading {
-    position: absolute;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: #08080b;
-    color: var(--red2);
-    z-index: 3;
-    font-size: 14px;
-}
-
-.browser-loading.show {
+.website-view:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    padding: 10px;
     display: flex;
-}
-
-.browser-empty {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     flex-direction: column;
-    gap: 12px;
-    color: #777;
-    text-align: center;
-    pointer-events: none;
+    background: #08080b;
 }
 
-.browser-empty h2 {
-    color: #ddd;
-    font-size: 25px;
-}
-
-.browser-empty p {
-    font-size: 13px;
+.website-view:fullscreen .website-frame {
+    flex: 1;
+    height: 0;
+    min-height: 0;
+    border-radius: 8px;
 }
 
 footer {
@@ -542,6 +405,7 @@ footer {
 }
 
 /* RESPONSIVE */
+
 @media(max-width: 650px) {
     header {
         padding: 0 18px;
@@ -573,17 +437,10 @@ footer {
         font-size: 15px;
     }
 
-    .browser-toolbar {
-        flex-wrap: wrap;
-    }
-
-    .address-wrap {
-        order: 1;
-        flex-basis: 100%;
-    }
-
-    .browser-view {
-        height: 70vh;
+    .website-frame {
+        height: 78vh;
+        min-height: 420px;
+        border-radius: 8px;
     }
 
     #gameFrame {
@@ -596,6 +453,7 @@ footer {
 <body class="intro-active">
 
 <!-- MATRIX INTRO -->
+
 <div id="matrixIntro">
     <canvas id="matrixCanvas"></canvas>
     <div class="matrix-center">
@@ -609,15 +467,23 @@ footer {
 </header>
 
 <nav>
-    <button class="nav-btn active" id="gamesNav" onclick="showSection('games')">Games</button>
-    <button class="nav-btn" id="browserNav" onclick="showSection('browser')">Browser</button>
+    <button class="nav-btn active" id="gamesNav" onclick="showSection('games')">
+        Games
+    </button>
+
+    <button class="nav-btn" id="browserNav" onclick="showSection('browser')">
+        Browser
+    </button>
 </nav>
 
 <main>
 
     <!-- GAMES -->
+
     <section class="section active" id="gamesSection">
+
         <div id="gameLibrary">
+
             <div class="section-heading">
                 <h1>Game Library</h1>
                 <p>Choose a game to start playing.</p>
@@ -637,7 +503,7 @@ footer {
                     <img src="https://tse1.mm.bing.net/th/id/OIP.fCMHySRs2oRGL3dnb1xWdgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Baldi's Basics">
                     <div class="game-info">
                         <h3>Baldi's Basics</h3>
-                        <p>run and colllect notebooks to escape a school</p></p>
+                        <p>run and collect notebooks to escape a school</p>
                     </div>
                 </div>
 
@@ -669,7 +535,7 @@ footer {
                     <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2023/08/promo-art-featuring-characters-in-deltarune.jpg" alt="Deltarune">
                     <div class="game-info">
                         <h3>Deltarune</h3>
-                        <p>surive, story and fight action game</p>
+                        <p>survive, story and fight action game</p>
                     </div>
                 </div>
 
@@ -677,7 +543,7 @@ footer {
                     <img src="https://scontent-mia5-2.oculuscdn.com/v/t64.5771-25/499622184_1667331424990752_9088307514385220293_n.webp?stp=dst-webp_s1440x1440&_nc_cat=1&ccb=1-7&_nc_sid=6e7a0a&_nc_ohc=CGQS9DpvPH4Q7kNvwGUWXg-&_nc_oc=AdpQ_pWCzfDdxYJEib4-nsm_ASfY1wfQ--O1CCwxKiMYY6U0V0uI1tRMiQ9oUjoFGkg&_nc_zt=3&_nc_ht=scontent-mia5-2.oculuscdn.com&_nc_ss=7b389&oh=00_AQXyh8t3vWH7bad3POjj7ysKB1qyDXQW2IBncjM6Fyssmg&oe=6B1FDBE2" alt="Gilla">
                     <div class="game-info">
                         <h3>Gilla</h3>
-                        <p>play gilla now 🤑🤑</p>
+                        <p>play gilla now</p>
                     </div>
                 </div>
 
@@ -688,7 +554,7 @@ footer {
                         <p>pew pew bud</p>
                     </div>
                 </div>
-                
+
                 <div class="game" onclick="launchGame('https://wasm.rip/files/amongus/latest/','Among Us')">
                     <img src="https://cdn1.epicgames.com/salesEvent/salesEvent/amoguslandscape_2560x1440-3fac17e8bb45d81ec9b2c24655758075" alt="Among Us">
                     <div class="game-info">
@@ -701,70 +567,65 @@ footer {
         </div>
 
         <!-- GAME PLAYER -->
+
         <div id="gamePlayer">
+
             <div class="player-top">
                 <h2 id="gameTitle">Game</h2>
+
                 <div class="player-actions">
-                    <button class="action-btn" onclick="closeGame()">← Back</button>
-                    <button class="action-btn" onclick="fullscreenGame()">Fullscreen</button>
+                    <button class="action-btn" onclick="closeGame()">
+                        ← Back
+                    </button>
+
+                    <button class="action-btn" onclick="fullscreenGame()">
+                        Fullscreen
+                    </button>
                 </div>
             </div>
 
             <div class="player-frame">
                 <div id="gameLoading">Loading game...</div>
-                <iframe id="gameFrame"
+
+                <iframe
+                    id="gameFrame"
                     allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
                     allowfullscreen
                     referrerpolicy="no-referrer">
                 </iframe>
             </div>
+
         </div>
     </section>
 
-    <!-- BROWSER -->
+    <!-- WEBSITE IS THE BROWSER -->
+
     <section class="section" id="browserSection">
-        <div class="section-heading">
-            <h1>Nexus Browser</h1>
-            <p>Browse websites inside Nexus.</p>
+
+        <div class="website-view" id="websiteView">
+
+            <div class="website-controls">
+                <button
+                    class="website-fullscreen-btn"
+                    id="websiteFullscreenButton"
+                    onclick="fullscreenWebsite()">
+                    ⛶ Fullscreen
+                </button>
+            </div>
+
+            <iframe
+                class="website-frame"
+                id="websiteFrame"
+                src="https://unblockinggames.github.io/donatekidswithcancer/"
+                title="Website"
+                allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
+                allowfullscreen
+                loading="eager"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
         </div>
 
-        <div class="browser-shell">
-            <div class="browser-tabs" id="browserTabs"></div>
-
-            <div class="browser-toolbar">
-                <button class="browser-icon" onclick="browserBack()" title="Back">undo</button>
-                <button class="browser-icon" onclick="browserForward()" title="Forward">redo</button>
-                <button class="browser-icon" onclick="browserReload()" title="Reload">refresh</button>
-                <button class="browser-icon" onclick="browserHome()" title="Home">home</button>
-
-                <div class="address-wrap">
-                    <input id="browserAddress"
-                        type="text"
-                        placeholder="Search or enter a website..."
-                        onkeydown="if(event.key==='Enter') navigateBrowser()">
-                </div>
-
-                <button class="browser-icon" onclick="browserFullscreen()" title="Fullscreen">⛶</button>
-            </div>
-
-            <div class="browser-options">
-                <label for="redirectMode">Redirect behavior:</label>
-                <select id="redirectMode">
-                    <option value="same">Open in same tab</option>
-                    <option value="new">Open in new tab</option>
-                </select>
-            </div>
-
-            <div class="browser-view" id="browserView">
-                <div class="browser-empty" id="browserEmpty">
-                    <h2>NEXUS</h2>
-                    <p>Enter a website above to get started.</p>
-                </div>
-                <div class="browser-loading" id="browserLoading">Loading website...</div>
-            </div>
-
-    
-        </div>
     </section>
 
 </main>
@@ -772,7 +633,9 @@ footer {
 <footer>NEXUS IS V1.550</footer>
 
 <script>
+
 /* MATRIX INTRO */
+
 const matrixCanvas = document.getElementById("matrixCanvas");
 const matrixCtx = matrixCanvas.getContext("2d");
 const matrixIntro = document.getElementById("matrixIntro");
@@ -787,6 +650,7 @@ let matrixHeight = 0;
 let matrixAnimation;
 
 function resizeMatrix() {
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     matrixWidth = window.innerWidth;
@@ -806,12 +670,14 @@ function resizeMatrix() {
 }
 
 function drawMatrix() {
+
     matrixCtx.fillStyle = "rgba(3, 0, 0, 0.16)";
     matrixCtx.fillRect(0, 0, matrixWidth, matrixHeight);
 
     matrixCtx.font = matrixFontSize + "px monospace";
 
     for (let i = 0; i < matrixColumns.length; i++) {
+
         const char = matrixChars[
             Math.floor(Math.random() * matrixChars.length)
         ];
@@ -839,10 +705,14 @@ function drawMatrix() {
 
 resizeMatrix();
 drawMatrix();
+
 window.addEventListener("resize", resizeMatrix);
 
+
 /* SHOW NEXUS AFTER 3 SECONDS */
+
 setTimeout(() => {
+
     matrixIntro.classList.add("fade-out");
     document.body.classList.remove("intro-active");
 
@@ -850,11 +720,14 @@ setTimeout(() => {
         cancelAnimationFrame(matrixAnimation);
         matrixIntro.remove();
     }, 1300);
+
 }, 3000);
 
 
 /* MAIN NAVIGATION */
+
 function showSection(section) {
+
     document.querySelectorAll(".section").forEach(el => {
         el.classList.remove("active");
     });
@@ -864,19 +737,62 @@ function showSection(section) {
     });
 
     if (section === "games") {
+
         document.getElementById("gamesSection").classList.add("active");
         document.getElementById("gamesNav").classList.add("active");
+
     } else {
+
         document.getElementById("browserSection").classList.add("active");
         document.getElementById("browserNav").classList.add("active");
+
     }
 }
 
 
+/* WEBSITE FULLSCREEN */
+
+function fullscreenWebsite() {
+
+    const websiteView = document.getElementById("websiteView");
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+        return;
+    }
+
+    if (websiteView.requestFullscreen) {
+
+        websiteView.requestFullscreen().catch(() => {
+            alert("Fullscreen could not be started. Try your browser's fullscreen option.");
+        });
+
+    } else if (websiteView.webkitRequestFullscreen) {
+
+        websiteView.webkitRequestFullscreen();
+
+    }
+}
+
+document.addEventListener("fullscreenchange", () => {
+
+    const button = document.getElementById("websiteFullscreenButton");
+
+    if (!button) return;
+
+    button.textContent = document.fullscreenElement
+        ? "✕ Exit Fullscreen"
+        : "⛶ Fullscreen";
+
+});
+
+
 /* GAME PLAYER */
+
 const gameFrame = document.getElementById("gameFrame");
 
 function launchGame(url, title) {
+
     document.getElementById("gameLibrary").style.display = "none";
     document.getElementById("gamePlayer").style.display = "block";
     document.getElementById("gameTitle").textContent = title;
@@ -892,308 +808,22 @@ function launchGame(url, title) {
 }
 
 function closeGame() {
+
     gameFrame.src = "about:blank";
+
     document.getElementById("gamePlayer").style.display = "none";
     document.getElementById("gameLibrary").style.display = "block";
+
 }
 
 function fullscreenGame() {
+
     if (gameFrame.requestFullscreen) {
         gameFrame.requestFullscreen();
     }
+
 }
 
-
-/* BROWSER */
-const PROXY_BASE =
-    "https://nexusproxy.idakfda1.workers.dev/browse?url=";
-
-const browserTabs = [];
-let activeBrowserTabId = null;
-let nextBrowserTabId = 1;
-
-const browserView = document.getElementById("browserView");
-const browserTabsElement = document.getElementById("browserTabs");
-const browserAddress = document.getElementById("browserAddress");
-const browserLoading = document.getElementById("browserLoading");
-const browserEmpty = document.getElementById("browserEmpty");
-
-function createBrowserTab(url = "") {
-    const tab = {
-        id: nextBrowserTabId++,
-        url: "",
-        history: [],
-        historyIndex: -1,
-        iframe: document.createElement("iframe"),
-        title: "New Tab"
-    };
-
-    tab.iframe.className = "browser-frame";
-    tab.iframe.allow =
-        "autoplay; fullscreen; clipboard-read; clipboard-write; gamepad";
-    tab.iframe.allowFullscreen = true;
-    tab.iframe.referrerPolicy = "no-referrer";
-
-    browserView.appendChild(tab.iframe);
-    browserTabs.push(tab);
-
-    activeBrowserTabId = tab.id;
-    renderBrowserTabs();
-    switchBrowserTab(tab.id);
-
-    if (url) {
-        loadIntoTab(tab, url);
-    }
-
-    return tab;
-}
-
-function renderBrowserTabs() {
-    browserTabsElement.innerHTML = "";
-
-    browserTabs.forEach(tab => {
-        const tabElement = document.createElement("div");
-
-        tabElement.className =
-            "browser-tab" +
-            (tab.id === activeBrowserTabId ? " active" : "");
-
-        const name = document.createElement("span");
-        name.className = "browser-tab-name";
-        name.textContent = tab.title;
-
-        const close = document.createElement("span");
-        close.className = "close-tab";
-        close.textContent = "×";
-
-        close.onclick = event => {
-            event.stopPropagation();
-            closeBrowserTab(tab.id);
-        };
-
-        tabElement.appendChild(name);
-        tabElement.appendChild(close);
-
-        tabElement.onclick = () => switchBrowserTab(tab.id);
-
-        browserTabsElement.appendChild(tabElement);
-    });
-
-    const addButton = document.createElement("button");
-    addButton.className = "new-tab";
-    addButton.textContent = "+";
-    addButton.title = "New tab";
-    addButton.onclick = () => createBrowserTab();
-
-    browserTabsElement.appendChild(addButton);
-}
-
-function getActiveTab() {
-    return browserTabs.find(tab => tab.id === activeBrowserTabId);
-}
-
-function switchBrowserTab(id) {
-    const tab = browserTabs.find(tab => tab.id === id);
-    if (!tab) return;
-
-    activeBrowserTabId = id;
-
-    browserTabs.forEach(item => {
-        item.iframe.classList.toggle("visible", item.id === id);
-    });
-
-    browserAddress.value = tab.url || "";
-    browserEmpty.style.display = tab.url ? "none" : "flex";
-
-    renderBrowserTabs();
-}
-
-function closeBrowserTab(id) {
-    const index = browserTabs.findIndex(tab => tab.id === id);
-    if (index === -1) return;
-
-    browserTabs[index].iframe.remove();
-    browserTabs.splice(index, 1);
-
-    if (browserTabs.length === 0) {
-        createBrowserTab();
-        return;
-    }
-
-    if (activeBrowserTabId === id) {
-        const next = browserTabs[Math.max(0, index - 1)];
-        switchBrowserTab(next.id);
-    } else {
-        renderBrowserTabs();
-    }
-}
-
-function normalizeUrl(input) {
-    let value = input.trim();
-
-    if (!value) return null;
-
-    if (!/^https?:\/\//i.test(value)) {
-        if (value.includes(".") && !value.includes(" ")) {
-            value = "https://" + value;
-        } else {
-            value = "https://www.bing.com/search?q=" +
-                encodeURIComponent(value);
-        }
-    }
-
-    try {
-        const parsed = new URL(value);
-
-        if (!["http:", "https:"].includes(parsed.protocol)) {
-            return null;
-        }
-
-        return parsed.href;
-    } catch {
-        return null;
-    }
-}
-
-function toBrowserTarget(url) {
-    return PROXY_BASE + encodeURIComponent(url);
-}
-
-function loadIntoTab(tab, url, addHistory = true) {
-    if (!tab || !url) return;
-
-    const normalized = normalizeUrl(url);
-    if (!normalized) {
-        alert("Please enter a valid website address.");
-        return;
-    }
-
-    tab.url = normalized;
-    tab.title = new URL(normalized).hostname;
-
-    if (addHistory) {
-        tab.history = tab.history.slice(0, tab.historyIndex + 1);
-        tab.history.push(normalized);
-        tab.historyIndex = tab.history.length - 1;
-    }
-
-    if (tab.id === activeBrowserTabId) {
-        browserAddress.value = normalized;
-        browserEmpty.style.display = "none";
-        browserLoading.classList.add("show");
-    }
-
-    tab.iframe.onload = () => {
-        if (tab.id === activeBrowserTabId) {
-            browserLoading.classList.remove("show");
-        }
-    };
-
-    tab.iframe.src = toBrowserTarget(normalized);
-
-    renderBrowserTabs();
-}
-
-function navigateBrowser() {
-    const tab = getActiveTab();
-    if (!tab) return;
-
-    loadIntoTab(tab, browserAddress.value);
-}
-
-function browserBack() {
-    const tab = getActiveTab();
-    if (!tab || tab.historyIndex <= 0) return;
-
-    tab.historyIndex--;
-    loadIntoTab(tab, tab.history[tab.historyIndex], false);
-}
-
-function browserForward() {
-    const tab = getActiveTab();
-    if (!tab || tab.historyIndex >= tab.history.length - 1) return;
-
-    tab.historyIndex++;
-    loadIntoTab(tab, tab.history[tab.historyIndex], false);
-}
-
-function browserReload() {
-    const tab = getActiveTab();
-    if (!tab || !tab.url) return;
-
-    tab.iframe.src = toBrowserTarget(tab.url);
-    browserLoading.classList.add("show");
-}
-
-function browserHome() {
-    const tab = getActiveTab();
-    if (!tab) return;
-
-    tab.url = "";
-    tab.title = "New Tab";
-    tab.history = [];
-    tab.historyIndex = -1;
-    tab.iframe.src = "about:blank";
-
-    browserAddress.value = "";
-    browserEmpty.style.display = "flex";
-    browserLoading.classList.remove("show");
-
-    renderBrowserTabs();
-}
-
-function browserFullscreen() {
-    const tab = getActiveTab();
-    if (!tab) return;
-
-    if (tab.iframe.requestFullscreen) {
-        tab.iframe.requestFullscreen();
-    }
-}
-
-
-/* REDIRECT MESSAGE SUPPORT */
-window.addEventListener("message", event => {
-    const data = event.data;
-
-    if (!data || data.type !== "NEXUS_REDIRECT" || !data.url) {
-        return;
-    }
-
-    let redirectUrl;
-
-    try {
-        redirectUrl = new URL(data.url, event.origin);
-
-        if (!["http:", "https:"].includes(redirectUrl.protocol)) {
-            return;
-        }
-    } catch {
-        return;
-    }
-
-    handleRedirect(redirectUrl.href);
-});
-
-function handleRedirect(url) {
-    const mode = document.getElementById("redirectMode").value;
-
-    if (mode === "new") {
-        createBrowserTab(url);
-    } else {
-        const tab = getActiveTab();
-
-        if (tab) {
-            loadIntoTab(tab, url);
-        } else {
-            createBrowserTab(url);
-        }
-    }
-}
-
-
-/* START WITH WEBSITE AS BROWSER HOMEPAGE */
-createBrowserTab("https://unblockinggames.github.io/donatekidswithcancer/");
 </script>
 
 </body>
